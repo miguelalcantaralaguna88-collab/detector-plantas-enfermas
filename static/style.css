@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    background-image: url("fondo-plantas.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: white;
+    padding: 40px 20px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 20, 10, 0.35);
+    z-index: -1;
+}
+
+.contenedor {
+    max-width: 850px;
+    margin: auto;
+    background: rgba(3, 30, 18, 0.65);
+    border: 1px solid rgba(120, 255, 160, 0.35);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 0 40px rgba(0, 255, 120, 0.25);
+    backdrop-filter: blur(6px);
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #d8ffd8;
+    text-shadow: 0 0 18px rgba(90, 255, 130, 0.8);
+}
+
+.descripcion {
+    font-size: 18px;
+    color: #ecffef;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+input[type="file"] {
+    background: rgba(255, 255, 255, 0.95);
+    color: #12351f;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+}
+
+button {
+    background: linear-gradient(135deg, #48ff7a, #0aa84f);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 22px rgba(72, 255, 120, 0.8);
+}
+
+#preview {
+    display: none;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 18px;
+    margin: 20px 0;
+    border: 2px solid rgba(120, 255, 160, 0.45);
+    box-shadow: 0 0 25px rgba(0, 255, 120, 0.35);
+}
+
+#resultado {
+    margin-top: 25px;
+    background: rgba(255, 255, 255, 0.93);
+    color: #12351f;
+    border-radius: 20px;
+    padding: 25px;
+    line-height: 1.7;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+#resultado h2 {
+    color: #0b7a3b;
+    margin-bottom: 15px;
+}
+
+#resultado h3 {
+    margin-top: 18px;
+    color: #0a8f45;
+}
+
+#resultado p {
+    margin-bottom: 8px;
+}
+
+/* Celular */
+@media (max-width: 600px) {
+    body {
+        padding: 18px 12px;
+        background-position: center top;
+        background-attachment: scroll;
+    }
+
+    .contenedor {
+        padding: 22px;
+        border-radius: 18px;
+        background: rgba(3, 30, 18, 0.72);
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .descripcion {
+        font-size: 16px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    input[type="file"],
+    button {
+        width: 100%;
+    }
+
+    #resultado {
+        padding: 18px;
+        font-size: 15px;
+    }
+}

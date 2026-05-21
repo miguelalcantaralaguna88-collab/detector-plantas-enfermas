@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Plantas Enfermas</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>🌿 Detector de Plantas Enfermas</h1>
+
+        <p class="descripcion">
+            Sube una foto clara de una hoja o planta y recibirás un diagnóstico probable con recomendaciones.
+        </p>
+
+        <form id="formulario">
+            <input type="file" id="imagen" accept="image/*" required>
+            <button type="submit">Analizar planta</button>
+        </form>
+
+        <img id="preview">
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        const formulario = document.getElementById("formulario");
+        const inputImagen = document.getElementById("imagen");
+        const preview = document.getElementById("preview");
+        const resultado = document.getElementById("resultado");
+
+        inputImagen.addEventListener("change", () => {
+            const file = inputImagen.files[0];
+
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            }
+        });
+
+        formulario.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const file = inputImagen.files[0];
+
+            if (!file) {
+                resultado.innerHTML = `
+                    <h2>⚠️ Error</h2>
+                    <p>Debes seleccionar una imagen.</p>
+                `;
+                return;
+            }
+
+            resultado.innerHTML = "<p>Analizando imagen... 🌱</p>";
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+                const response = await fetch("/analizar", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.ok === false || data.error) {
+                    resultado.innerHTML = `
+                        <h2>⚠️ Error</h2>
+                        <p>${data.error}</p>
+                        <pre>${data.detalle ? JSON.stringify(data.detalle, null, 2) : ""}</pre>
+                    `;
+                    return;
+                }
+
+                resultado.innerHTML = `
+                    <h2>✅ Resultado del análisis</h2>
+
+                    <p><strong>Planta:</strong> ${data.planta}</p>
+                    <p><strong>Confianza de planta:</strong> ${data.confianza_planta}%</p>
+
+                    <p><strong>Estado:</strong> ${data.estado}</p>
+                    <p><strong>Confianza de salud:</strong> ${data.confianza_salud}%</p>
+
+                    <p><strong>Enfermedad:</strong> ${data.enfermedad}</p>
+                    <p><strong>Confianza de enfermedad:</strong> ${data.confianza_enfermedad}%</p>
+
+                    <p><strong>Descripción:</strong> ${data.descripcion}</p>
+                    <p><strong>Tratamiento recomendado:</strong> ${data.tratamiento}</p>
+
+                    <h3>${data.mensaje}</h3>
+                `;
+
+            } catch (error) {
+                resultado.innerHTML = `
+                    <h2>⚠️ Error</h2>
+                    <p>No se pudo conectar con el servidor.</p>
+                `;
+            }
+        });
+    </script>
+
+</body>
+</html>
